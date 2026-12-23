@@ -8,7 +8,7 @@ const icons = {
 const state = {
   active: 'Overview',
   projects: [
-    { name: 'Launch Baby AI', detail: 'Build the first useful version', progress: 28, status: 'In progress' },
+    { name: 'Launch BabyStar', detail: 'Build the first useful version', progress: 28, status: 'In progress' },
     { name: 'Research the market', detail: 'Understand customer needs and competitors', progress: 10, status: 'Planning' },
     { name: 'Business foundation', detail: 'Define offer, audience, and operating model', progress: 0, status: 'Not started' }
   ],
@@ -30,7 +30,7 @@ const departments = [
 function render() {
   document.querySelector('#app').innerHTML = `
     <aside class="sidebar">
-      <a class="brand" href="#" aria-label="Baby AI home"><span class="brand-mark">${icons.spark}</span><span>baby<span class="brand-ai">.ai</span></span></a>
+      <a class="brand" href="#" aria-label="BabyStar home"><span class="brand-mark">${icons.spark}</span><span>BabyStar</span></a>
       <div class="workspace-label">WORKSPACE</div>
       <nav aria-label="Main navigation">
         ${nav.map(([name, icon]) => `<button class="nav-item ${state.active === name ? 'active' : ''}" data-nav="${name}"><span class="nav-icon">${icon}</span>${name}</button>`).join('')}
@@ -50,12 +50,12 @@ function render() {
         </section>
         <div class="section-heading"><div><div class="eyebrow">YOUR WORKSPACE</div><h2>Building in progress</h2></div><button class="text-button" id="add-project">＋ New project</button></div>
         <div class="project-grid" id="projects">${state.projects.map((p,i)=>`<article class="project-card"><div class="project-top"><span class="project-icon">${['✧','◎','▣'][i%3]}</span><span class="pill ${p.progress ? 'working' : ''}">${p.status}</span></div><h3>${escapeHtml(p.name)}</h3><p>${escapeHtml(p.detail)}</p><div class="progress-label"><span>Progress</span><strong>${p.progress}%</strong></div><div class="progress"><span style="width:${p.progress}%"></span></div></article>`).join('')}</div>
-        <section class="departments-section"><div class="section-heading"><div><div class="eyebrow">FOUR PILLARS OF DISCOVERY</div><h2>Baby’s global departments</h2></div><span class="department-note">Designed for worldwide knowledge</span></div><div class="department-grid">${departments.map(d => '<article class="department-card"><div class="department-icon">' + d.icon + '</div><div class="eyebrow">' + d.tag + '</div><h3>' + d.name + '</h3><p>' + d.desc + '</p><div class="department-areas">' + d.areas + '</div></article>').join('')}</div><p class="department-disclaimer">These are planned research and innovation workspaces. No universities, laboratories, scientists, or engineering organizations are represented as partners unless a real partnership is established.</p></section>
+        <section class="departments-section"><div class="section-heading"><div><div class="eyebrow">FOUR PILLARS OF DISCOVERY</div><h2>BabyStar’s global departments</h2></div><span class="department-note">Designed for worldwide knowledge</span></div><div class="department-grid">${departments.map(d => '<article class="department-card"><div class="department-icon">' + d.icon + '</div><div class="eyebrow">' + d.tag + '</div><h3>' + d.name + '</h3><p>' + d.desc + '</p><div class="department-areas">' + d.areas + '</div></article>').join('')}</div><p class="department-disclaimer">These are planned research and innovation workspaces. No universities, laboratories, scientists, or engineering organizations are represented as partners unless a real partnership is established.</p></section>
         <div class="lower-grid">
           <section class="panel"><div class="panel-heading"><div><div class="eyebrow">THINK IT THROUGH</div><h2>Capture an idea</h2></div><span class="panel-symbol">✎</span></div><p class="panel-copy">Put a thought here. Your ideas can become plans, research questions, or project tasks.</p><form id="idea-form"><textarea id="idea" placeholder="I’ve been thinking about…" rows="3" required></textarea><div class="form-bottom"><span>Saved in this browser session</span><button class="primary compact" type="submit">Add idea ${icons.arrow}</button></div></form><div id="notes" class="notes">${state.notes.map(n=>`<div class="note">✦ ${escapeHtml(n)}</div>`).join('')}</div></section>
           <section class="panel guard-panel"><div class="panel-heading"><div><div class="eyebrow">BUILT ON TRUST</div><h2>You stay in control.</h2></div><span class="guard-icon">${icons.lock}</span></div><p class="panel-copy">Baby should help you move faster without taking decisions away from you.</p><ul class="guard-list"><li><span>✓</span> Approve spending before it happens</li><li><span>✓</span> Review messages before they’re sent</li><li><span>✓</span> Confirm before publishing or sharing</li><li><span>✓</span> See what automations are doing</li></ul><div class="guard-foot">Human approval is part of the product.</div></section>
         </div>
-        <footer>Baby AI <span>·</span> Early foundation prototype <span>·</span> Built to help ideas move forward.</footer>
+        <footer>BabyStar <span>·</span> Early foundation prototype <span>·</span> Built to help ideas move forward.</footer>
       </section>
     </main>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
