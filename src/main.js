@@ -17,7 +17,14 @@ const state = {
 
 const nav = [
   ['Overview', icons.home], ['Discover opportunities', icons.compass],
-  ['My projects', icons.briefcase], ['Business insights', icons.chart]
+  ['My projects', icons.briefcase], ['Business insights', icons.chart], ['Global departments', '✧']
+]
+
+const departments = [
+  {name:'Science',tag:'RESEARCH & DISCOVERY',icon:'⚛',desc:'Explore scientific papers, discoveries, evidence, and emerging questions.',areas:'Life sciences · Physics · Chemistry · Climate'},
+  {name:'Engineering',tag:'DESIGN & BUILD',icon:'⌘',desc:'Turn technical challenges into designs, prototypes, and tested solutions.',areas:'Software · Mechanical · Electrical · Civil · Aerospace'},
+  {name:'Innovation',tag:'IDEAS INTO IMPACT',icon:'✧',desc:'Connect research and engineering with useful products and business opportunities.',areas:'Prototyping · Product design · Ventures · Sustainability'},
+  {name:'Global Intelligence',tag:'KNOWLEDGE & CONNECTIONS',icon:'◎',desc:'Organize trusted knowledge from around the world and connect insights across fields.',areas:'Open research · Trends · Collaboration · Source review'}
 ]
 
 function render() {
@@ -43,6 +50,7 @@ function render() {
         </section>
         <div class="section-heading"><div><div class="eyebrow">YOUR WORKSPACE</div><h2>Building in progress</h2></div><button class="text-button" id="add-project">＋ New project</button></div>
         <div class="project-grid" id="projects">${state.projects.map((p,i)=>`<article class="project-card"><div class="project-top"><span class="project-icon">${['✧','◎','▣'][i%3]}</span><span class="pill ${p.progress ? 'working' : ''}">${p.status}</span></div><h3>${escapeHtml(p.name)}</h3><p>${escapeHtml(p.detail)}</p><div class="progress-label"><span>Progress</span><strong>${p.progress}%</strong></div><div class="progress"><span style="width:${p.progress}%"></span></div></article>`).join('')}</div>
+        <section class="departments-section"><div class="section-heading"><div><div class="eyebrow">FOUR PILLARS OF DISCOVERY</div><h2>Baby’s global departments</h2></div><span class="department-note">Designed for worldwide knowledge</span></div><div class="department-grid">${departments.map(d => '<article class="department-card"><div class="department-icon">' + d.icon + '</div><div class="eyebrow">' + d.tag + '</div><h3>' + d.name + '</h3><p>' + d.desc + '</p><div class="department-areas">' + d.areas + '</div></article>').join('')}</div><p class="department-disclaimer">These are planned research and innovation workspaces. No universities, laboratories, scientists, or engineering organizations are represented as partners unless a real partnership is established.</p></section>
         <div class="lower-grid">
           <section class="panel"><div class="panel-heading"><div><div class="eyebrow">THINK IT THROUGH</div><h2>Capture an idea</h2></div><span class="panel-symbol">✎</span></div><p class="panel-copy">Put a thought here. Your ideas can become plans, research questions, or project tasks.</p><form id="idea-form"><textarea id="idea" placeholder="I’ve been thinking about…" rows="3" required></textarea><div class="form-bottom"><span>Saved in this browser session</span><button class="primary compact" type="submit">Add idea ${icons.arrow}</button></div></form><div id="notes" class="notes">${state.notes.map(n=>`<div class="note">✦ ${escapeHtml(n)}</div>`).join('')}</div></section>
           <section class="panel guard-panel"><div class="panel-heading"><div><div class="eyebrow">BUILT ON TRUST</div><h2>You stay in control.</h2></div><span class="guard-icon">${icons.lock}</span></div><p class="panel-copy">Baby should help you move faster without taking decisions away from you.</p><ul class="guard-list"><li><span>✓</span> Approve spending before it happens</li><li><span>✓</span> Review messages before they’re sent</li><li><span>✓</span> Confirm before publishing or sharing</li><li><span>✓</span> See what automations are doing</li></ul><div class="guard-foot">Human approval is part of the product.</div></section>
