@@ -1,6 +1,6 @@
-# Baby AI
+# BabyStar
 
-Baby is an AI-powered business-building workspace designed to help people discover opportunities, research markets, plan projects, organize finances, and manage operations.
+BabyStar is an AI-powered business-building workspace designed to help people discover opportunities, research markets, plan projects, organize finances, and manage operations.
 
 ## Current status
 
